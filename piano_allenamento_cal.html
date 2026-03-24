@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piano Allenamento 4 Mesi – KOMPAN Street Workout</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161921;
+    --surface2: #1e222d;
+    --border: #2a2f3e;
+    --accent: #e8ff3c;
+    --accent2: #3cffd0;
+    --accent3: #ff6b35;
+    --text: #eaeaea;
+    --muted: #7a8299;
+    --push: #ff6b35;
+    --pull: #3cffd0;
+    --core: #e8ff3c;
+    --cardio: #a78bfa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .hero {
+    position: relative;
+    padding: 80px 40px 60px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,255,60,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: 'SW';
+    position: absolute;
+    right: 40px; top: 40px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 160px;
+    color: rgba(255,255,255,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 8vw, 100px);
+    line-height: 0.9;
+    letter-spacing: -1px;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 540px;
+    letter-spacing: 0.3px;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+  .meta-value { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--accent); }
+
+  /* EQUIPMENT */
+  .section { padding: 60px 40px; border-bottom: 1px solid var(--border); }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .section-title span { color: var(--accent2); }
+  .section-subtitle { font-size: 13px; color: var(--muted); margin-bottom: 32px; letter-spacing: 0.5px; }
+
+  .equip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .equip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    border-left: 3px solid var(--accent2);
+    transition: border-color 0.2s;
+  }
+  .equip-card:hover { border-left-color: var(--accent); }
+  .equip-code { font-size: 10px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+  .equip-name { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+  .equip-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* LEGENDA */
+  .legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* MESE NAV */
+  .month-nav {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .month-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 10px 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .month-btn:hover, .month-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+  }
+
+  .month-block { display: none; }
+  .month-block.active { display: block; }
+
+  .month-header {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    border-top: 3px solid var(--accent);
+  }
+  .month-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    line-height: 1;
+    color: rgba(255,255,255,0.06);
+    float: right;
+    margin-top: -8px;
+  }
+  .month-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .month-goal { font-size: 13px; color: var(--muted); line-height: 1.6; max-width: 600px; }
+
+  /* SESSION */
+  .sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .session-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .session-header {
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+  }
+  .session-day {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+  .session-badge {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    font-weight: 600;
+  }
+  .badge-a { background: rgba(232,255,60,0.12); color: var(--accent); }
+  .badge-b { background: rgba(60,255,208,0.12); color: var(--accent2); }
+
+  .exercise-list { padding: 16px 20px; }
+
+  .exercise-phase {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 12px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .exercise-phase::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .phase-push { color: var(--push); }
+  .phase-pull { color: var(--pull); }
+  .phase-core { color: var(--core); }
+  .phase-warmup { color: var(--cardio); }
+
+  .ex-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    gap: 12px;
+  }
+  .ex-row:last-child { border-bottom: none; }
+  .ex-name { font-size: 13px; color: var(--text); flex: 1; }
+  .ex-tool {
+    font-size: 10px;
+    color: var(--muted);
+    font-style: italic;
+    display: block;
+    margin-top: 2px;
+  }
+  .ex-sets {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    padding: 2px 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    flex-shrink: 0;
+  }
+
+  /* PROGRESSIONE */
+  .progress-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent3);
+    padding: 20px 24px;
+    margin-top: 20px;
+  }
+  .progress-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--accent3);
+    margin-bottom: 12px;
+  }
+  .progress-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .progress-list li {
+    font-size: 13px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .progress-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent3);
+  }
+  .progress-list li strong { color: var(--text); }
+
+  /* NOTE OLISTICHE */
+  .holistic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .holistic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 22px;
+  }
+  .holistic-icon { font-size: 28px; margin-bottom: 12px; }
+  .holistic-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .holistic-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* RIEPILOGO PROGRESSIONE */
+  .roadmap {
+    display: flex;
+    gap: 0;
+    margin: 32px 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .roadmap-step {
+    flex: 1;
+    min-width: 160px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: none;
+    padding: 20px 18px;
+    position: relative;
+  }
+  .roadmap-step:last-child { border-right: 1px solid var(--border); }
+  .roadmap-step.active-step { background: var(--surface2); border-top: 2px solid var(--accent); }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    position: absolute;
+    top: 12px;
+    right: 16px;
+  }
+  .step-month { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 6px; }
+  .step-theme {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .step-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* FOOTER */
+  .footer {
+    padding: 40px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.5px;
+  }
+  .footer span { color: var(--accent); }
+
+  @media(max-width: 600px) {
+    .hero, .section { padding: 40px 20px; }
+    .hero::after { display: none; }
+    .sessions-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ===== FILE SYSTEM PANELS ===== */
+  .fs-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent2);
+    padding: 32px 28px;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .fs-panel-icon { font-size: 28px; }
+  .fs-panel-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--text);
+  }
+  .fs-panel-desc { font-size: 13px; color: var(--muted); line-height: 1.65; max-width: 500px; }
+  .fs-panel-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+  .fs-btn-primary {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 11px 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: opacity 0.18s;
+  }
+  .fs-btn-primary:hover { opacity: 0.85; }
+  .fs-btn-secondary {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 11px 24px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .fs-btn-secondary:hover { border-color: var(--muted); color: var(--text); }
+  .fs-status-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    letter-spacing: 0.3px;
+  }
+  .fs-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); flex-shrink: 0; }
+  .fs-status-name { color: var(--text); font-weight: 500; }
+  .fs-status-time { opacity: 0.55; }
+  .fs-status-bar button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 11px;
+    text-decoration: underline;
+    margin-left: auto;
+    padding: 0;
+  }
+  .fs-status-bar button:hover { color: var(--text); }
+  .sb-input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    margin-bottom: 0;
+  }
+  .sb-input:focus { outline: none; border-color: var(--accent2); }
+  .sb-input::placeholder { color: var(--muted); }
+  .sb-sql {
+    display: block;
+    margin: 10px 0 4px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent2);
+    font-family: 'DM Mono', 'Courier New', monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--accent2);
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  /* ===== WORKOUT TRACKER ===== */
+  .tracker-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 18px 16px;
+    text-align: center;
+    border-top: 2px solid transparent;
+  }
+  .stat-card.s-streak { border-top-color: var(--accent3); }
+  .stat-card.s-total  { border-top-color: var(--accent); }
+  .stat-card.s-week   { border-top-color: var(--accent2); }
+  .stat-card.s-pct    { border-top-color: var(--cardio); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 34px;
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+  .stat-num sub { font-size: 16px; opacity: 0.45; font-family: 'Bebas Neue', sans-serif; }
+  .stat-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+
+  .trk-progress {
+    height: 3px;
+    background: var(--border);
+    margin-bottom: 36px;
+    overflow: hidden;
+  }
+  .trk-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    width: 0%;
+    transition: width 0.9s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .month-group { margin-bottom: 32px; }
+  .month-group-hdr {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .month-group-hdr::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .week-row {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .week-lbl {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+  }
+  .slots-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .session-slot {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: all 0.18s;
+    position: relative;
+    user-select: none;
+    min-height: 62px;
+  }
+  .session-slot:hover:not(.done) {
+    border-color: rgba(255,255,255,0.25);
+    background: var(--surface2);
+  }
+  .session-slot.done         { background: rgba(232,255,60,0.06);  border-color: rgba(232,255,60,0.28); }
+  .session-slot.done.type-b  { background: rgba(60,255,208,0.06);  border-color: rgba(60,255,208,0.28); }
+  .slot-check {
+    position: absolute;
+    top: 8px; right: 9px;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .slot-check.b { color: var(--accent2); }
+  .slot-type-lbl {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+  }
+  .t-a { color: var(--accent); }
+  .t-b { color: var(--accent2); }
+  .slot-focus { font-size: 10px; color: var(--muted); line-height: 1.3; }
+  .slot-date  { font-size: 9px;  color: var(--muted); margin-top: 4px; opacity: 0.7; }
+
+  .trk-reset-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 20px;
+  }
+  .trk-reset-btn:hover { border-color: var(--accent3); color: var(--accent3); }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(6px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 480px;
+    max-height: 88vh;
+    overflow-y: auto;
+    transform: translateY(10px);
+    transition: transform 0.22s;
+  }
+  .modal-overlay.open .modal-box { transform: translateY(0); }
+  .modal-head {
+    padding: 20px 22px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .modal-ttl {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    line-height: 1.1;
+  }
+  .modal-sub { font-size: 11px; color: var(--muted); margin-top: 3px; letter-spacing: 0.4px; }
+  .modal-x {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .modal-x:hover { color: var(--text); }
+  .modal-body { padding: 18px 22px; }
+  .modal-section-lbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .modal-ex-list { margin-bottom: 18px; }
+  .modal-ex-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .modal-ex-item:last-child { border-bottom: none; }
+  .ex-chk {
+    width: 17px; height: 17px;
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+    transition: all 0.15s;
+  }
+  .modal-ex-item.chkd .ex-chk    { background: var(--accent); border-color: var(--accent); color: #000; }
+  .modal-ex-item.chkd .ex-nm     { color: var(--muted); text-decoration: line-through; }
+  .ex-nm { font-size: 13px; color: var(--text); flex: 1; }
+  .modal-notes-ta {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    resize: vertical;
+    min-height: 68px;
+    line-height: 1.5;
+    border-radius: 0;
+  }
+  .modal-notes-ta:focus { outline: none; border-color: var(--accent); }
+  .modal-notes-ta::placeholder { color: var(--muted); }
+  .modal-foot {
+    padding: 14px 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+  }
+  .btn-done {
+    flex: 1;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 13px 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: opacity 0.18s;
+  }
+  .btn-done:hover { opacity: 0.85; }
+  .btn-undo-modal {
+    background: transparent;
+    border: 1px solid var(--accent3);
+    color: var(--accent3);
+    padding: 13px 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.18s;
+    white-space: nowrap;
+  }
+  .btn-undo-modal:hover { background: rgba(255,107,53,0.1); }
+
+  @media(max-width: 600px) {
+    .tracker-stats { grid-template-columns: repeat(2,1fr); }
+    .week-row { grid-template-columns: 54px 1fr; }
+    .stat-num { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">Personal Trainer Olistico</div>
+  <h1>PIANO<br><span>4 MESI</span><br>KOMPAN</h1>
+  <p class="hero-sub">Un percorso progressivo e sostenibile per arti superiori e core, costruito sugli attrezzi KOMPAN Street Workout del tuo parco. Pensato per diventare una routine, non una sfida impossibile.</p>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <span class="meta-label">Sessioni/Settimana</span>
+      <span class="meta-value">3×</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Durata sessione</span>
+      <span class="meta-value">45'</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Focus</span>
+      <span class="meta-value" style="font-size:18px;margin-top:4px;color:var(--text)">Sup. + Core</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-label">Livello</span>
+      <span class="meta-value" style="font-size:18px;margin-top:4px;color:var(--text)">Principiante</span>
+    </div>
+  </div>
+</div>
+
+<!-- ATTREZZATURA -->
+<div class="section">
+  <div class="section-title">ATT<span>REZZATURA</span></div>
+  <p class="section-subtitle">Gli attrezzi KOMPAN identificati nel tuo parco e come li utilizzeremo</p>
+  <div class="equip-grid">
+    <div class="equip-card">
+      <div class="equip-code">FSW208</div>
+      <div class="equip-name">Pull Up Station</div>
+      <div class="equip-desc">Barre per push-up (4 altezze: 48–132 cm) + barra pull-up Ø32mm. Centro nevralgico del programma.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">FSW203</div>
+      <div class="equip-name">Panca Sit Up</div>
+      <div class="equip-desc">Panca inclinata con maniglie. Sit-up, crunch, leg raise con assistenza. Ideale per core progressivo.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">FSW205</div>
+      <div class="equip-name">Scala Orizzontale</div>
+      <div class="equip-desc">Monkey bar largo. Dead hang, spostamenti, grip strength. Preparazione per trazioni.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">FSW209</div>
+      <div class="equip-name">Push-Up Bars</div>
+      <div class="equip-desc">Barre a 3 altezze (38, 58, 99 cm). Push-up inclinati, dips assistiti, rows.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">FSW210</div>
+      <div class="equip-name">Triple Bars (Parallele)</div>
+      <div class="equip-desc">3 barre parallele Ø38mm per dips, L-sit, handstand progressions. Perno del lavoro pushing.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">Multinet</div>
+      <div class="equip-name">Rete di Arrampicata</div>
+      <div class="equip-desc">Climbing, grip strength generale, coordinazione. Ottima per warm-up attivo.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">Pull Up Bar</div>
+      <div class="equip-name">Barra Trazioni</div>
+      <div class="equip-desc">Dead hang, scapular pulls, chin-up, pull-up. Progressione pulling principale.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">FAZ50201</div>
+      <div class="equip-name">Sport Bike Pro</div>
+      <div class="equip-desc">Bici outdoor touchscreen. Riscaldamento cardio 5–8 min prima di ogni sessione.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">FAZ607</div>
+      <div class="equip-name">Lower Back Bench Pro</div>
+      <div class="equip-desc">Panca lombare con rollers e maniglie. Back extension, hyperextension, dips leggeri.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">FAZ602</div>
+      <div class="equip-name">Pull Down Pro</div>
+      <div class="equip-desc">Lat pulldown outdoor con resistenza. Ottimo per principianti: simula la trazione con assistenza meccanica.</div>
+    </div>
+    <div class="equip-card">
+      <div class="equip-code">FAZ603</div>
+      <div class="equip-name">Leg Press Pro</div>
+      <div class="equip-desc">Leg press outdoor. Usato marginalmente per bilanciare il lavoro degli arti inferiori (opzionale).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="section">
+  <div class="section-title">ROAD<span>MAP</span></div>
+  <p class="section-subtitle">La traiettoria dei 4 mesi — ogni fase costruisce sulla precedente</p>
+
+  <div class="roadmap">
+    <div class="roadmap-step active-step">
+      <div class="step-num">1</div>
+      <div class="step-month">Mese 1 · Settimane 1–4</div>
+      <div class="step-theme">FONDAMENTA</div>
+      <div class="step-desc">Tecnica, attivazione, pattern motori base. Volume basso, recupero generoso. Costruire l'abitudine.</div>
+    </div>
+    <div class="roadmap-step">
+      <div class="step-num">2</div>
+      <div class="step-month">Mese 2 · Settimane 5–8</div>
+      <div class="step-theme">COSTRUZIONE</div>
+      <div class="step-desc">Più serie, meno riposo. Introduzione varianti intermedie. Il corpo inizia ad adattarsi.</div>
+    </div>
+    <div class="roadmap-step">
+      <div class="step-num">3</div>
+      <div class="step-month">Mese 3 · Settimane 9–12</div>
+      <div class="step-theme">PROGRESSIONE</div>
+      <div class="step-desc">Esercizi più impegnativi. Riduzione angoli di push-up. Introduzione hanging exercises.</div>
+    </div>
+    <div class="roadmap-step">
+      <div class="step-num">4</div>
+      <div class="step-month">Mese 4 · Settimane 13–16</div>
+      <div class="step-theme">CONSOLIDAMENTO</div>
+      <div class="step-desc">Integrazione full body. Benchmark finale. Routine autonoma e sostenibile.</div>
+    </div>
+  </div>
+
+  <!-- LEGENDA -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--cardio)"></div> Riscaldamento / Cardio</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--push)"></div> Pushing (petto, spalle, tricipiti)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--pull)"></div> Pulling (schiena, bicipiti)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--core)"></div> Core (addome, lombari)</div>
+  </div>
+</div>
+
+<!-- ===== WORKOUT TRACKER ===== -->
+<div class="section" id="tracker">
+  <div class="section-title">WORK<span>OUT TRACKER</span></div>
+  <p class="section-subtitle">Spunta ogni sessione completata — i dati sono sincronizzati su tutti i tuoi device via Supabase</p>
+
+  <!-- Pannello: configurazione Supabase (primo avvio) -->
+  <div id="sb-setup" class="fs-panel" style="display:none">
+    <div class="fs-panel-icon">🔌</div>
+    <div class="fs-panel-title">Collega Supabase</div>
+    <div class="fs-panel-desc">
+      I tuoi progressi verranno salvati nel cloud e sincronizzati su Mac, iPhone e qualsiasi altro device.<br><br>
+      <strong style="color:var(--text)">Step 1 — Crea il progetto</strong><br>
+      Vai su <a href="https://supabase.com" target="_blank" style="color:var(--accent2)">supabase.com</a>, crea un account gratuito e un nuovo progetto.<br><br>
+      <strong style="color:var(--text)">Step 2 — Crea la tabella</strong><br>
+      Apri <strong style="color:var(--text)">SQL Editor</strong> nel tuo progetto e incolla questo codice:
+      <code class="sb-sql">CREATE TABLE workout_data (
+  id   TEXT PRIMARY KEY,
+  data JSONB NOT NULL DEFAULT '{}',
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+INSERT INTO workout_data (id, data) VALUES ('main', '{}');
+ALTER TABLE workout_data ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "personal" ON workout_data FOR ALL USING (true) WITH CHECK (true);</code>
+      <strong style="color:var(--text)">Step 3 — Copia le credenziali</strong><br>
+      Vai su <strong style="color:var(--text)">Settings → API</strong> e incolla qui sotto Project URL e anon key.
+    </div>
+    <div style="width:100%;max-width:480px;display:flex;flex-direction:column;gap:10px;margin-top:6px">
+      <input id="sb-url-input" class="sb-input" type="text" placeholder="Project URL  — https://xxxxxxxxxxxx.supabase.co">
+      <input id="sb-key-input" class="sb-input" type="password" placeholder="Anon key  — eyJhbGciOiJIUzI1NiIs...">
+      <div id="sb-error" style="font-size:12px;color:var(--accent3);display:none;padding:4px 0"></div>
+      <div class="fs-panel-btns" style="margin-top:2px">
+        <button class="fs-btn-primary" id="sb-connect-btn" onclick="connectSupabase()">Connetti →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Status bar: Supabase connesso -->
+  <div id="sb-status" class="fs-status-bar" style="display:none">
+    <div class="fs-dot"></div>
+    <span class="fs-status-name">Supabase</span>
+    <span id="sb-savetime" class="fs-status-time"></span>
+    <button onclick="disconnectSupabase()">cambia configurazione</button>
+  </div>
+
+  <!-- Contenuto principale (visibile solo a file collegato) -->
+  <div id="trk-main" style="display:none">
+    <div class="tracker-stats">
+    <div class="stat-card s-streak">
+      <div class="stat-num" id="stat-streak" style="color:var(--accent3)">0</div>
+      <div class="stat-lbl">🔥 Streak</div>
+    </div>
+    <div class="stat-card s-total">
+      <div class="stat-num" id="stat-total" style="color:var(--accent)">0<sub>/48</sub></div>
+      <div class="stat-lbl">✅ Sessioni</div>
+    </div>
+    <div class="stat-card s-week">
+      <div class="stat-num" id="stat-week" style="color:var(--accent2)">1<sub>/16</sub></div>
+      <div class="stat-lbl">📅 Settimana</div>
+    </div>
+    <div class="stat-card s-pct">
+      <div class="stat-num" id="stat-pct" style="color:var(--cardio)">0<sub>%</sub></div>
+      <div class="stat-lbl">⚡ Completato</div>
+    </div>
+  </div>
+
+  <div class="trk-progress">
+    <div class="trk-progress-fill" id="trk-bar"></div>
+  </div>
+
+  <div id="trk-grid"></div>
+
+    <button class="trk-reset-btn" onclick="resetTracker()">↺ azzera tracker</button>
+  </div><!-- /trk-main -->
+</div>
+
+<!-- ===== MODAL LOG SESSIONE ===== -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div>
+        <div class="modal-ttl" id="modal-ttl">SESSIONE A — SETT. 1</div>
+        <div class="modal-sub" id="modal-sub">Mese 1 · Pushing + Core</div>
+      </div>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section-lbl">Esercizi</div>
+      <div class="modal-ex-list" id="modal-ex-list"></div>
+      <div class="modal-section-lbl" style="margin-top:16px">Note (reps, PR, sensazioni)</div>
+      <textarea class="modal-notes-ta" id="modal-notes" placeholder="Es: flessioni 3×10 ✓, plank 35″, sensazione ottima..."></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-done"       id="btn-done" onclick="saveSession()">✓ SESSIONE COMPLETATA</button>
+      <button class="btn-undo-modal" id="btn-undo" onclick="undoSession()" style="display:none">✕ ANNULLA</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMMA MENSILE -->
+<div class="section">
+  <div class="section-title">PRO<span>GRAMMA</span></div>
+  <p class="section-subtitle">Seleziona il mese — 3 sessioni settimanali (es. Lun / Mer / Ven)</p>
+
+  <div class="month-nav">
+    <button class="month-btn active" onclick="showMonth(1, this)">MESE 1</button>
+    <button class="month-btn" onclick="showMonth(2, this)">MESE 2</button>
+    <button class="month-btn" onclick="showMonth(3, this)">MESE 3</button>
+    <button class="month-btn" onclick="showMonth(4, this)">MESE 4</button>
+  </div>
+
+  <!-- ====== MESE 1 ====== -->
+  <div class="month-block active" id="month-1">
+    <div class="month-header">
+      <div class="month-number">1</div>
+      <div class="month-title">FONDAMENTA — Mese 1</div>
+      <div class="month-goal">L'obiettivo non è stancarsi: è imparare i pattern di movimento. Recupero di 60–90 sec tra le serie, nessuna fretta. La tecnica è più importante dei numeri. Schema: <strong>Sessione A</strong> (Pushing + Core) e <strong>Sessione B</strong> (Pulling + Core), alternati ogni allenamento.</div>
+    </div>
+
+    <div class="sessions-grid">
+      <!-- SESSIONE A -->
+      <div class="session-card">
+        <div class="session-header">
+          <span class="session-day">SESSIONE A</span>
+          <span class="session-badge badge-a">Pushing + Core</span>
+        </div>
+        <div class="exercise-list">
+          <div class="exercise-phase phase-warmup">● Riscaldamento</div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Bici + Mobilità spalle</div>
+              <span class="ex-tool">FAZ50201 · 5 min + cerchi braccia</span>
+            </div>
+            <div class="ex-sets">5'</div>
+          </div>
+
+          <div class="exercise-phase phase-push">● Pushing</div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Flessioni inclinate alte</div>
+              <span class="ex-tool">FSW208 barra alta (99 cm) o FSW209</span>
+            </div>
+            <div class="ex-sets">3 × 8–10</div>
+          </div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Dip assistito dalla panca</div>
+              <span class="ex-tool">FSW210 o FSW209 barra bassa — piedi a terra</span>
+            </div>
+            <div class="ex-sets">3 × 8</div>
+          </div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Pike shoulder press (al suolo)</div>
+              <span class="ex-tool">A corpo libero, corpo a V</span>
+            </div>
+            <div class="ex-sets">2 × 6–8</div>
+          </div>
+
+          <div class="exercise-phase phase-core">● Core</div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Plank frontale</div>
+              <span class="ex-tool">A terra, gambe su FSW203 (opz.)</span>
+            </div>
+            <div class="ex-sets">3 × 20"</div>
+          </div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Crunch assistito</div>
+              <span class="ex-tool">FSW203 Panca Sit-Up</span>
+            </div>
+            <div class="ex-sets">3 × 10</div>
+          </div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Back extension leggera</div>
+              <span class="ex-tool">FAZ607 Lower Back Bench</span>
+            </div>
+            <div class="ex-sets">2 × 8</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESSIONE B -->
+      <div class="session-card">
+        <div class="session-header">
+          <span class="session-day">SESSIONE B</span>
+          <span class="session-badge badge-b">Pulling + Core</span>
+        </div>
+        <div class="exercise-list">
+          <div class="exercise-phase phase-warmup">● Riscaldamento</div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Bici + Dead hang leggero</div>
+              <span class="ex-tool">FAZ50201 · 5 min + Barra trazioni 10"</span>
+            </div>
+            <div class="ex-sets">5'</div>
+          </div>
+
+          <div class="exercise-phase phase-pull">● Pulling</div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Pull Down Pro (resistenza bassa)</div>
+              <span class="ex-tool">FAZ602 — 3 livelli di difficoltà</span>
+            </div>
+            <div class="ex-sets">3 × 10–12</div>
+          </div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Inverted row angolo ampio</div>
+              <span class="ex-tool">FSW208 barra bassa · corpo quasi verticale</span>
+            </div>
+            <div class="ex-sets">3 × 8</div>
+          </div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Dead hang</div>
+              <span class="ex-tool">Barra trazioni o FSW205</span>
+            </div>
+            <div class="ex-sets">3 × 15"</div>
+          </div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Scapular pull (retrazione scapole)</div>
+              <span class="ex-tool">Pull up bar — braccia tese, spingere scapole</span>
+            </div>
+            <div class="ex-sets">3 × 8</div>
+          </div>
+
+          <div class="exercise-phase phase-core">● Core</div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Side plank</div>
+              <span class="ex-tool">A terra, su un fianco</span>
+            </div>
+            <div class="ex-sets">2 × 15" p/l</div>
+          </div>
+          <div class="ex-row">
+            <div>
+              <div class="ex-name">Knee raise appeso</div>
+              <span class="ex-tool">Barra trazioni — ginocchia al petto</span>
+            </div>
+            <div class="ex-sets">3 × 6</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-title">⟶ OBIETTIVI DI FINE MESE 1</div>
+      <ul class="progress-list">
+        <li><strong>15 flessioni inclinate</strong> consecutive (barra media FSW208) con tecnica pulita — petto che tocca la barra</li>
+        <li><strong>Dead hang stabile per 30 secondi</strong> — prerequisito indispensabile per iniziare le trazioni</li>
+        <li><strong>Scapular pulls × 10</strong> — fondamenta biomeccaniche per il pull-up</li>
+        <li><strong>Plank frontale 30 secondi</strong> — core attivato senza cedimenti lombari</li>
+        <li><strong>Presentarsi ai 3 allenamenti</strong> settimanali per 4 settimane consecutive — questo è il vero obiettivo del mese</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====== MESE 2 ====== -->
+  <div class="month-block" id="month-2">
+    <div class="month-header">
+      <div class="month-number">2</div>
+      <div class="month-title">COSTRUZIONE — Mese 2</div>
+      <div class="month-goal">Il corpo ha imparato i movimenti base. Ora aumentiamo il volume e abbassiamo l'angolo delle flessioni. Il recupero scende a 45–60 sec. Inizia il vero adattamento muscolare. Le sessioni diventano leggermente più impegnative.</div>
+    </div>
+
+    <div class="sessions-grid">
+      <div class="session-card">
+        <div class="session-header">
+          <span class="session-day">SESSIONE A</span>
+          <span class="session-badge badge-a">Pushing + Core</span>
+        </div>
+        <div class="exercise-list">
+          <div class="exercise-phase phase-warmup">● Riscaldamento</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Bici + mobilità spalle + multinet</div><span class="ex-tool">FAZ50201 5' + Multinet 2 min</span></div>
+            <div class="ex-sets">7'</div>
+          </div>
+
+          <div class="exercise-phase phase-push">● Pushing</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Flessioni inclinate medie</div><span class="ex-tool">FSW208 barra media 58 cm o FSW209</span></div>
+            <div class="ex-sets">4 × 8–10</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Dip alle parallele (assistito)</div><span class="ex-tool">FSW210 — un piede a terra come appoggio</span></div>
+            <div class="ex-sets">3 × 8</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Push-up sulle barre (close grip)</div><span class="ex-tool">FSW209 barra bassa — presa stretta</span></div>
+            <div class="ex-sets">3 × 6–8</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Wall handstand hold (faccia al muro)</div><span class="ex-tool">Muro libero — tenersi 10–15"</span></div>
+            <div class="ex-sets">3 × 10–15"</div>
+          </div>
+
+          <div class="exercise-phase phase-core">● Core</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Plank frontale</div><span class="ex-tool">A terra</span></div>
+            <div class="ex-sets">3 × 35"</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Sit-up su panca inclinata</div><span class="ex-tool">FSW203</span></div>
+            <div class="ex-sets">3 × 12</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Back extension</div><span class="ex-tool">FAZ607 — movimento completo e controllato</span></div>
+            <div class="ex-sets">3 × 10</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-card">
+        <div class="session-header">
+          <span class="session-day">SESSIONE B</span>
+          <span class="session-badge badge-b">Pulling + Core</span>
+        </div>
+        <div class="exercise-list">
+          <div class="exercise-phase phase-warmup">● Riscaldamento</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Bici + hang attivo + multinet</div><span class="ex-tool">FAZ50201 + barra trazioni + Multinet</span></div>
+            <div class="ex-sets">7'</div>
+          </div>
+
+          <div class="exercise-phase phase-pull">● Pulling</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Pull Down Pro (resistenza media)</div><span class="ex-tool">FAZ602</span></div>
+            <div class="ex-sets">4 × 10</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Inverted row angolo 45°</div><span class="ex-tool">FSW208 barra media — corpo più orizzontale</span></div>
+            <div class="ex-sets">4 × 8</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Dead hang + scapular pull combo</div><span class="ex-tool">Barra trazioni o FSW205</span></div>
+            <div class="ex-sets">4 × (20" hang + 5 scap)</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Negative pull-up (eccentrica)</div><span class="ex-tool">Barra trazioni — sali con aiuto, scendi lentamente 5"</span></div>
+            <div class="ex-sets">3 × 3–5</div>
+          </div>
+
+          <div class="exercise-phase phase-core">● Core</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Side plank</div><span class="ex-tool">A terra</span></div>
+            <div class="ex-sets">3 × 25" p/l</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Knee raise appeso</div><span class="ex-tool">Barra trazioni</span></div>
+            <div class="ex-sets">3 × 8–10</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Traversata monkey bar</div><span class="ex-tool">FSW205 — quante campate riesci</span></div>
+            <div class="ex-sets">3 tentativi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-title">⟶ OBIETTIVI DI FINE MESE 2</div>
+      <ul class="progress-list">
+        <li><strong>12 flessioni inclinate medie</strong> (barra 58 cm) con petto al petto</li>
+        <li><strong>3–5 negative pull-up</strong> controllate (5 secondi di discesa) — il ponte verso la prima trazione</li>
+        <li><strong>Traversata completa del monkey bar</strong> FSW205 almeno una volta</li>
+        <li><strong>Dip alle parallele con un solo piede come appoggio</strong> — quasi indipendente</li>
+        <li><strong>Plank frontale 45 secondi</strong> e knee raise appeso × 10 con controllo</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====== MESE 3 ====== -->
+  <div class="month-block" id="month-3">
+    <div class="month-header">
+      <div class="month-number">3</div>
+      <div class="month-title">PROGRESSIONE — Mese 3</div>
+      <div class="month-goal">Ci avviciniamo ai movimenti "veri": prima trazione, flessioni orizzontali, dips completi. Il recupero è 45 sec. Ogni serie dovrebbe finire con 1–2 reps in riserva — non andare a cedimento muscolare.</div>
+    </div>
+
+    <div class="sessions-grid">
+      <div class="session-card">
+        <div class="session-header">
+          <span class="session-day">SESSIONE A</span>
+          <span class="session-badge badge-a">Pushing + Core</span>
+        </div>
+        <div class="exercise-list">
+          <div class="exercise-phase phase-warmup">● Riscaldamento</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Bici + multinet + cerchi braccia</div><span class="ex-tool">FAZ50201 5' + Multinet 2' + mobilità</span></div>
+            <div class="ex-sets">8'</div>
+          </div>
+
+          <div class="exercise-phase phase-push">● Pushing</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Flessioni inclinate basse → orizzontali</div><span class="ex-tool">FSW209 barra 38 cm o a terra (standard)</span></div>
+            <div class="ex-sets">4 × 8–12</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Dips alle parallele completi</div><span class="ex-tool">FSW210 — nessun appoggio a terra</span></div>
+            <div class="ex-sets">4 × 6–8</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Pike press avanzato</div><span class="ex-tool">Piedi su panca FSW203, mani a terra</span></div>
+            <div class="ex-sets">3 × 8</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Push-up wide grip</div><span class="ex-tool">A terra, presa larga</span></div>
+            <div class="ex-sets">3 × 10</div>
+          </div>
+
+          <div class="exercise-phase phase-core">● Core</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Hollow body hold</div><span class="ex-tool">A terra — posizione "barca vuota"</span></div>
+            <div class="ex-sets">3 × 20"</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Sit-up con rotazione</div><span class="ex-tool">FSW203</span></div>
+            <div class="ex-sets">3 × 12</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Back extension + hold</div><span class="ex-tool">FAZ607 — 2" hold in cima</span></div>
+            <div class="ex-sets">3 × 12</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-card">
+        <div class="session-header">
+          <span class="session-day">SESSIONE B</span>
+          <span class="session-badge badge-b">Pulling + Core</span>
+        </div>
+        <div class="exercise-list">
+          <div class="exercise-phase phase-warmup">● Riscaldamento</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Bici + hang + scapular</div><span class="ex-tool">FAZ50201 + barra trazioni</span></div>
+            <div class="ex-sets">8'</div>
+          </div>
+
+          <div class="exercise-phase phase-pull">● Pulling</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Pull-up / Chin-up (max reps)</div><span class="ex-tool">Barra trazioni — assistiti se necessario (elastico o gambe)</span></div>
+            <div class="ex-sets">5 serie</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Inverted row (corpo orizzontale)</div><span class="ex-tool">FSW208 barra bassa</span></div>
+            <div class="ex-sets">4 × 10</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Pull Down Pro (resistenza alta)</div><span class="ex-tool">FAZ602</span></div>
+            <div class="ex-sets">3 × 10</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Traversata monkey bar × 2</div><span class="ex-tool">FSW205</span></div>
+            <div class="ex-sets">3 round</div>
+          </div>
+
+          <div class="exercise-phase phase-core">● Core</div>
+          <div class="ex-row">
+            <div><div class="ex-name">L-sit progressione (da panca)</div><span class="ex-tool">FSW210 parallele o FSW209 — gambe estese</span></div>
+            <div class="ex-sets">3 × 10"</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Leg raise appeso</div><span class="ex-tool">Barra trazioni — gambe tese</span></div>
+            <div class="ex-sets">3 × 8</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Russian twist su panca</div><span class="ex-tool">FSW203 — busto inclinato, rotazione</span></div>
+            <div class="ex-sets">3 × 12 p/l</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-title">⟶ OBIETTIVI DI FINE MESE 3</div>
+      <ul class="progress-list">
+        <li><strong>1–3 pull-up / chin-up pulite</strong> — il traguardo simbolico del calisthenics</li>
+        <li><strong>8 dips alle parallele</strong> completi senza appoggio</li>
+        <li><strong>10 flessioni orizzontali</strong> (a terra) con range completo</li>
+        <li><strong>L-sit 10 secondi</strong> sulle parallele — forza isometrica del core</li>
+        <li><strong>Leg raise appeso × 8</strong> con gambe tese</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====== MESE 4 ====== -->
+  <div class="month-block" id="month-4">
+    <div class="month-header">
+      <div class="month-number">4</div>
+      <div class="month-title">CONSOLIDAMENTO — Mese 4</div>
+      <div class="month-goal">Integrazione, solidificazione, autonomia. Aggiungiamo sfumature tecniche, aumentiamo la densità del lavoro. L'obiettivo è uscire da questi 4 mesi con una routine che sai fare da solo, che ti piace, e che puoi mantenere per anni.</div>
+    </div>
+
+    <div class="sessions-grid">
+      <div class="session-card">
+        <div class="session-header">
+          <span class="session-day">SESSIONE A</span>
+          <span class="session-badge badge-a">Pushing + Core</span>
+        </div>
+        <div class="exercise-list">
+          <div class="exercise-phase phase-warmup">● Riscaldamento</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Circuito warm-up completo</div><span class="ex-tool">Bici + Multinet + mobilità + scapular pull</span></div>
+            <div class="ex-sets">10'</div>
+          </div>
+
+          <div class="exercise-phase phase-push">● Pushing</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Push-up standard + archer variation</div><span class="ex-tool">A terra — alterna la progressione</span></div>
+            <div class="ex-sets">5 × 10</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Dips alle parallele — tempo sotto tensione</div><span class="ex-tool">FSW210 — scendi in 3", su in 1"</span></div>
+            <div class="ex-sets">4 × 8</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Handstand wall hold</div><span class="ex-tool">Muro — tenersi 20–30"</span></div>
+            <div class="ex-sets">4 × 20–30"</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Push-up con piedi elevati</div><span class="ex-tool">Piedi su FSW203 o FSW209 barra</span></div>
+            <div class="ex-sets">3 × 8</div>
+          </div>
+
+          <div class="exercise-phase phase-core">● Core</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Hollow body rock</div><span class="ex-tool">A terra — dondola avanti/indietro</span></div>
+            <div class="ex-sets">3 × 15</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Sit-up con peso (borsa, pietra)</div><span class="ex-tool">FSW203 — progressione con carico aggiunto</span></div>
+            <div class="ex-sets">3 × 12</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Back extension con torsione</div><span class="ex-tool">FAZ607 — rotazione in cima</span></div>
+            <div class="ex-sets">3 × 10 p/l</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="session-card">
+        <div class="session-header">
+          <span class="session-day">SESSIONE B</span>
+          <span class="session-badge badge-b">Pulling + Core</span>
+        </div>
+        <div class="exercise-list">
+          <div class="exercise-phase phase-warmup">● Riscaldamento</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Bici + hang + scapular + circles</div></div>
+            <div class="ex-sets">10'</div>
+          </div>
+
+          <div class="exercise-phase phase-pull">● Pulling</div>
+          <div class="ex-row">
+            <div><div class="ex-name">Pull-up / Chin-up — max rep sets</div><span class="ex-tool">Barra trazioni — 5 serie, 2' riposo</span></div>
+            <div class="ex-sets">5 × max</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Pull-up presa larga (wide grip)</div><span class="ex-tool">Barra trazioni o FSW205</span></div>
+            <div class="ex-sets">3 × 5–6</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Inverted row lento</div><span class="ex-tool">FSW208 — 3" su, 3" giù</span></div>
+            <div class="ex-sets">4 × 10</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Traversata monkey bar × 3</div><span class="ex-tool">FSW205</span></div>
+            <div class="ex-sets">3 round</div>
+          </div>
+
+          <div class="exercise-phase phase-core">● Core</div>
+          <div class="ex-row">
+            <div><div class="ex-name">L-sit sulle parallele</div><span class="ex-tool">FSW210 — 15–20 secondi</span></div>
+            <div class="ex-sets">4 × 15–20"</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Leg raise appeso + wipers</div><span class="ex-tool">Barra trazioni — aggiunge rotazione</span></div>
+            <div class="ex-sets">3 × 8</div>
+          </div>
+          <div class="ex-row">
+            <div><div class="ex-name">Dragon flag progressione</div><span class="ex-tool">FSW203 panca — eccentrica controllata</span></div>
+            <div class="ex-sets">3 × 3–5</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-title">⟶ BENCHMARK FINALE — Fine 4° Mese</div>
+      <ul class="progress-list">
+        <li><strong>5+ pull-up / chin-up</strong> consecutive — forza relativa eccellente per un principiante</li>
+        <li><strong>15 push-up standard</strong> a terra con tecnica impeccabile</li>
+        <li><strong>10 dips alle parallele</strong> (FSW210) con controllo completo</li>
+        <li><strong>L-sit 20 secondi</strong> sulle parallele o barre</li>
+        <li><strong>Dead hang 60 secondi</strong> — grip e forza del cingolo scapolare</li>
+        <li><strong>Monkey bar completo in entrambe le direzioni</strong> — FSW205</li>
+        <li>Hai una <strong>routine autonoma</strong>, sai come scaldarti, sai come progredire</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- APPROCCIO OLISTICO -->
+<div class="section">
+  <div class="section-title">APPROCCIO <span>OLISTICO</span></div>
+  <p class="section-subtitle">Il programma funziona solo se supportato da questi pilastri — non sono optional</p>
+
+  <div class="holistic-grid">
+    <div class="holistic-card">
+      <div class="holistic-icon">😴</div>
+      <div class="holistic-title">RECUPERO</div>
+      <div class="holistic-text">Il muscolo cresce nel riposo, non durante l'allenamento. Nei giorni di pausa: cammina, fai stretching passivo (10 min), ma non allenarti. Dormi 7–8 ore: è il tuo anabolizzante naturale più potente.</div>
+    </div>
+    <div class="holistic-card">
+      <div class="holistic-icon">🥗</div>
+      <div class="holistic-title">NUTRIZIONE</div>
+      <div class="holistic-text">Per supportare l'adattamento muscolare: almeno 1.6 g di proteine/kg di peso corporeo al giorno. Non serve pesare ogni grammo — aggiungi una fonte proteica (uova, legumi, pesce, yogurt greco) ad ogni pasto principale.</div>
+    </div>
+    <div class="holistic-card">
+      <div class="holistic-icon">🧘</div>
+      <div class="holistic-title">MOBILITÀ</div>
+      <div class="holistic-text">Dedica 10 minuti dopo ogni sessione allo stretching: spalle, petto, bicipiti, lombari. Il range of motion aumenta le prestazioni e riduce il rischio di infortuni. Non trascurarlo mai.</div>
+    </div>
+    <div class="holistic-card">
+      <div class="holistic-icon">🧠</div>
+      <div class="holistic-title">MINDSET</div>
+      <div class="holistic-text">Segna ogni sessione completata su un calendario (fisico o digitale). Vedere la serie di spunte è motivante quanto i risultati fisici. Nei giorni "no", vai lo stesso: anche 20 minuti valgono.</div>
+    </div>
+    <div class="holistic-card">
+      <div class="holistic-icon">💧</div>
+      <div class="holistic-title">IDRATAZIONE</div>
+      <div class="holistic-text">Bevi 500ml di acqua 30 min prima dell'allenamento. In estate o con caldo, porta una borraccia. La disidratazione riduce la forza fino al 10% — è un fattore spesso sottovalutato.</div>
+    </div>
+    <div class="holistic-card">
+      <div class="holistic-icon">📈</div>
+      <div class="holistic-title">PROGRESSIONE</div>
+      <div class="holistic-text">Quando riesci a fare le reps massime di una serie con 2 reps "in riserva" per 2 sessioni consecutive: aumenta il volume (1 serie in più) o diffiicoltà (angolo minore). Mai fretta.</div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  Piano elaborato con principi di <span>calisthenics progressivo</span> — adattato agli attrezzi KOMPAN Street Workout<br>
+  <span>3 sessioni / settimana · 4 mesi · Arti superiori + Core</span>
+</div>
+
+<script>
+  /* ── Programma mese nav ── */
+  function showMonth(n, btn) {
+    document.querySelectorAll('.month-block').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.month-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('month-' + n).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  /* ════════════════════════════════════════
+     WORKOUT TRACKER
+  ════════════════════════════════════════ */
+
+  const EXERCISES = {
+    1: {
+      A: ['Bici + Mobilità spalle (5 min)', 'Flessioni inclinate alte — 3×8–10', 'Dip assistito dalla panca — 3×8', 'Pike shoulder press — 2×6–8', 'Plank frontale — 3×20″', 'Crunch assistito (FSW203) — 3×10', 'Back extension leggera — 2×8'],
+      B: ['Bici + Dead hang leggero (5 min)', 'Pull Down Pro resist. bassa — 3×10–12', 'Inverted row angolo ampio — 3×8', 'Dead hang — 3×15″', 'Scapular pull — 3×8', 'Side plank — 2×15″ p/l', 'Knee raise appeso — 3×6']
+    },
+    2: {
+      A: ['Bici + mobilità + multinet (7 min)', 'Flessioni inclinate medie — 4×8–10', 'Dip alle parallele (assistito) — 3×8', 'Push-up close grip — 3×6–8', 'Wall handstand hold — 3×10–15″', 'Plank frontale — 3×35″', 'Sit-up su panca — 3×12', 'Back extension — 3×10'],
+      B: ['Bici + hang attivo + multinet (7 min)', 'Pull Down Pro resist. media — 4×10', 'Inverted row 45° — 4×8', 'Dead hang + scapular combo — 4×(20″+5)', 'Negative pull-up — 3×3–5', 'Side plank — 3×25″ p/l', 'Knee raise appeso — 3×8–10', 'Traversata monkey bar — 3 tentativi']
+    },
+    3: {
+      A: ['Bici + multinet + cerchi braccia (8 min)', 'Flessioni inclinate basse / orizzontali — 4×8–12', 'Dips alle parallele completi — 4×6–8', 'Pike press avanzato — 3×8', 'Push-up wide grip — 3×10', 'Hollow body hold — 3×20″', 'Sit-up con rotazione — 3×12', 'Back extension + hold 2″ — 3×12'],
+      B: ['Bici + hang + scapular (8 min)', 'Pull-up / Chin-up max reps — 5 serie', 'Inverted row orizzontale — 4×10', 'Pull Down Pro resist. alta — 3×10', 'Traversata monkey bar ×2 — 3 round', 'L-sit progressione — 3×10″', 'Leg raise appeso — 3×8', 'Russian twist su panca — 3×12 p/l']
+    },
+    4: {
+      A: ['Circuito warm-up completo (10 min)', 'Push-up + archer variation — 5×10', 'Dips TUT (3″ giù, 1″ su) — 4×8', 'Handstand wall hold — 4×20–30″', 'Push-up con piedi elevati — 3×8', 'Hollow body rock — 3×15', 'Sit-up con peso — 3×12', 'Back extension con torsione — 3×10 p/l'],
+      B: ['Bici + hang + scapular + cerchi (10 min)', 'Pull-up / Chin-up max reps — 5 serie', 'Pull-up presa larga — 3×5–6', 'Inverted row lento (3–3) — 4×10', 'Traversata monkey bar ×3 — 3 round', 'L-sit sulle parallele — 4×15–20″', 'Leg raise appeso + wipers — 3×8', 'Dragon flag eccentrica — 3×3–5']
+    }
+  };
+
+  const MONTH_THEMES = ['FONDAMENTA', 'COSTRUZIONE', 'PROGRESSIONE', 'CONSOLIDAMENTO'];
+  const SESSION_FOCUS = { A: 'Pushing + Core', B: 'Pulling + Core' };
+
+  let trkData  = {};
+  let modal    = {};        // current modal state
+  let exChecked = new Set();
+
+  const STORE_KEY = 'workout_tracker_v2';
+
+  function loadData()  { try { trkData = JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e) { trkData = {}; } }
+  function saveData()  { localStorage.setItem(STORE_KEY, JSON.stringify(trkData)); }
+  function slotKey(w, s) { return 'w' + w + 's' + s; }
+  function sessionType(idx) { return idx % 2 === 0 ? 'A' : 'B'; }
+  function weekToMonth(w) { return Math.ceil(w / 4); }
+
+  /* ── Build tracker grid ── */
+  function buildGrid() {
+    const grid = document.getElementById('trk-grid');
+    let html = '';
+    let idx = 0;
+
+    for (let m = 1; m <= 4; m++) {
+      html += `<div class="month-group">
+        <div class="month-group-hdr">MESE ${m} — ${MONTH_THEMES[m-1]}</div>`;
+
+      for (let wim = 1; wim <= 4; wim++) {
+        const w = (m - 1) * 4 + wim;
+        html += `<div class="week-row">
+          <div class="week-lbl">Sett.&nbsp;${w}</div>
+          <div class="slots-row">`;
+
+        for (let s = 1; s <= 3; s++) {
+          const key  = slotKey(w, s);
+          const type = sessionType(idx);
+          const done = trkData[key]?.done || false;
+          const date = trkData[key]?.date || '';
+          const doneClass = done ? ` done${type === 'B' ? ' type-b' : ''}` : '';
+          const chkClass  = type === 'B' ? ' b' : '';
+
+          html += `<div class="session-slot${doneClass}"
+                        onclick="openModal('${key}',${w},${s},'${type}',${m},${idx})">
+            ${done ? `<div class="slot-check${chkClass}">✓</div>` : ''}
+            <div class="slot-type-lbl t-${type.toLowerCase()}">${type}</div>
+            <div class="slot-focus">${SESSION_FOCUS[type]}</div>
+            ${date ? `<div class="slot-date">${date}</div>` : ''}
+          </div>`;
+          idx++;
+        }
+        html += `</div></div>`;
+      }
+      html += `</div>`;
+    }
+    grid.innerHTML = html;
+  }
+
+  /* ── Update stats bar ── */
+  function updateStats() {
+    const allKeys = [];
+    for (let w = 1; w <= 16; w++)
+      for (let s = 1; s <= 3; s++)
+        allKeys.push(slotKey(w, s));
+
+    const total = allKeys.filter(k => trkData[k]?.done).length;
+    const pct   = Math.round((total / 48) * 100);
+
+    // Streak: consecutive completed sessions counting back from last done
+    let lastDone = -1;
+    for (let i = allKeys.length - 1; i >= 0; i--) {
+      if (trkData[allKeys[i]]?.done) { lastDone = i; break; }
+    }
+    let streak = 0;
+    for (let i = lastDone; i >= 0; i--) {
+      if (trkData[allKeys[i]]?.done) streak++; else break;
+    }
+
+    // Current week = first week not fully done
+    let curWeek = 16;
+    for (let w = 1; w <= 16; w++) {
+      if (![1,2,3].every(s => trkData[slotKey(w,s)]?.done)) { curWeek = w; break; }
+    }
+
+    document.getElementById('stat-streak').innerHTML = `${streak}<sub> cons.</sub>`;
+    document.getElementById('stat-total').innerHTML  = `${total}<sub>/${48}</sub>`;
+    document.getElementById('stat-week').innerHTML   = `${curWeek}<sub>/16</sub>`;
+    document.getElementById('stat-pct').innerHTML    = `${pct}<sub>%</sub>`;
+    document.getElementById('trk-bar').style.width   = pct + '%';
+  }
+
+  /* ── Modal ── */
+  function openModal(key, week, slot, type, month, idx) {
+    modal = { key, week, slot, type, month, idx };
+    const isDone = trkData[key]?.done || false;
+
+    document.getElementById('modal-ttl').textContent = `SESSIONE ${type} — SETT. ${week}`;
+    document.getElementById('modal-sub').textContent = `Mese ${month} · ${SESSION_FOCUS[type]}`;
+
+    // Exercise checklist
+    const exList   = EXERCISES[month][type];
+    const saved    = trkData[key]?.checked || [];
+    exChecked = new Set(saved);
+
+    document.getElementById('modal-ex-list').innerHTML = exList.map((ex, i) => {
+      const c = exChecked.has(i);
+      return `<div class="modal-ex-item${c ? ' chkd' : ''}" onclick="toggleEx(${i},this)">
+        <div class="ex-chk">${c ? '✓' : ''}</div>
+        <div class="ex-nm">${ex}</div>
+      </div>`;
+    }).join('');
+
+    document.getElementById('modal-notes').value = trkData[key]?.notes || '';
+
+    document.getElementById('btn-done').style.display = isDone ? 'none' : '';
+    document.getElementById('btn-undo').style.display = isDone ? ''     : 'none';
+
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  document.getElementById('modal-overlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('modal-overlay')) closeModal();
+  });
+
+  function toggleEx(i, el) {
+    if (exChecked.has(i)) {
+      exChecked.delete(i);
+      el.classList.remove('chkd');
+      el.querySelector('.ex-chk').textContent = '';
+    } else {
+      exChecked.add(i);
+      el.classList.add('chkd');
+      el.querySelector('.ex-chk').textContent = '✓';
+    }
+    // persist partial check even before saving
+    if (!trkData[modal.key]) trkData[modal.key] = {};
+    trkData[modal.key].checked = [...exChecked];
+    saveData();
+  }
+
+  function saveSession() {
+    const today = new Date().toLocaleDateString('it-IT', { day:'2-digit', month:'2-digit', year:'2-digit' });
+    trkData[modal.key] = {
+      done:    true,
+      date:    today,
+      notes:   document.getElementById('modal-notes').value.trim(),
+      checked: [...exChecked]
+    };
+    saveData();
+    closeModal();
+    buildGrid();
+    updateStats();
+  }
+
+  function undoSession() {
+    delete trkData[modal.key];
+    saveData();
+    closeModal();
+    buildGrid();
+    updateStats();
+  }
+
+  function resetTracker() {
+    if (confirm('Azzerare il tracker? Tutti i dati verranno cancellati.')) {
+      trkData = {};
+      saveData();
+      buildGrid();
+      updateStats();
+    }
+  }
+
+  /* ════════════════════════════════════════
+     SUPABASE — sync cloud multi-device
+  ════════════════════════════════════════ */
+
+  const SB_URL_KEY = 'sb_project_url';
+  const SB_KEY_KEY = 'sb_anon_key';
+  let   sbClient   = null;
+
+  /* ── Connessione ── */
+  async function connectSupabase() {
+    const url = document.getElementById('sb-url-input').value.trim();
+    const key = document.getElementById('sb-key-input').value.trim();
+    if (!url || !key) { showSbError('Compila entrambi i campi.'); return; }
+
+    const btn = document.getElementById('sb-connect-btn');
+    btn.textContent = 'Connessione...';
+    btn.disabled = true;
+
+    try {
+      sbClient = window.supabase.createClient(url, key);
+      await loadData();
+      localStorage.setItem(SB_URL_KEY, url);
+      localStorage.setItem(SB_KEY_KEY, key);
+      hideSbError();
+      showConnected();
+    } catch (e) {
+      showSbError('Connessione fallita: ' + (e.message || e));
+      sbClient = null;
+    } finally {
+      btn.textContent = 'Connetti →';
+      btn.disabled = false;
+    }
+  }
+
+  async function disconnectSupabase() {
+    if (!confirm('Disconnettere Supabase? Le credenziali verranno rimosse da questo browser.')) return;
+    localStorage.removeItem(SB_URL_KEY);
+    localStorage.removeItem(SB_KEY_KEY);
+    sbClient  = null;
+    trkData   = {};
+    document.getElementById('sb-status').style.display = 'none';
+    document.getElementById('sb-setup').style.display  = 'flex';
+    hideMain();
+  }
+
+  /* ── CRUD ── */
+  async function loadData() {
+    const { data, error } = await sbClient
+      .from('workout_data')
+      .select('data')
+      .eq('id', 'main')
+      .maybeSingle();
+    if (error) throw error;
+    trkData = data?.data || {};
+  }
+
+  async function saveData() {
+    if (!sbClient) return;
+    const { error } = await sbClient
+      .from('workout_data')
+      .upsert({ id: 'main', data: trkData, updated_at: new Date().toISOString() },
+               { onConflict: 'id' });
+    if (error) { console.error('Supabase save error:', error); return; }
+    const time = new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('sb-savetime').textContent = '· salvato ' + time;
+  }
+
+  /* ── UI helpers ── */
+  function showSbError(msg) {
+    const el = document.getElementById('sb-error');
+    el.textContent = '⚠ ' + msg;
+    el.style.display = 'block';
+  }
+  function hideSbError() {
+    document.getElementById('sb-error').style.display = 'none';
+  }
+  function showConnected() {
+    document.getElementById('sb-setup').style.display  = 'none';
+    document.getElementById('sb-status').style.display = 'flex';
+    document.getElementById('sb-savetime').textContent = '';
+    showMain();
+  }
+  function showMain() {
+    document.getElementById('trk-main').style.display = 'block';
+    buildGrid();
+    updateStats();
+  }
+  function hideMain() {
+    document.getElementById('trk-main').style.display = 'none';
+  }
+
+  /* ── Init: credenziali già salvate? ── */
+  async function initSupabase() {
+    const url = localStorage.getItem(SB_URL_KEY);
+    const key = localStorage.getItem(SB_KEY_KEY);
+    if (!url || !key) {
+      document.getElementById('sb-setup').style.display = 'flex';
+      return;
+    }
+    try {
+      sbClient = window.supabase.createClient(url, key);
+      await loadData();
+      showConnected();
+    } catch (e) {
+      // credenziali non più valide
+      localStorage.removeItem(SB_URL_KEY);
+      localStorage.removeItem(SB_KEY_KEY);
+      document.getElementById('sb-setup').style.display = 'flex';
+    }
+  }
+
+  initSupabase();
+</script>
+
+</body>
+</html>
